@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>ZANTO — 協力 · Collab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Noto+Serif+JP:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    /* Font fallback stack — ensures text/numbers show even if Google Fonts fails */
+    @font-face {
+      font-family: 'Cinzel';
+      src: local('Cinzel');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Cormorant Garamond';
+      src: local('Cormorant Garamond'), local('Garamond');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Noto Serif JP';
+      src: local('Noto Serif JP'), local('Noto Serif');
+      font-display: swap;
+    }
+  </style>
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    :root{--ember:#E84030;--ash:#111111;--smoke:#0D0D0D;--bone:#FFFFFF;--mist:#FFFFFF;--white:#FFFFFF;--green:#5aba7a;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--smoke);color:var(--bone);font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif;overflow-x:hidden;font-size:18px;}
+
+    @media(hover:none){}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:28px 60px;background:linear-gradient(to bottom,rgba(13,13,13,.95),transparent);}
+    .nav-logo{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:26px;font-weight:900;letter-spacing:.3em;color:var(--white);text-decoration:none;}
+    .nav-logo span{color:var(--ember);}
+    .nav-links{display:flex;gap:40px;list-style:none;}
+    .nav-links a{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:13px;letter-spacing:.25em;color:var(--mist);text-decoration:none;text-transform:uppercase;transition:color .3s;}
+    .nav-links a:hover{color:var(--white);}
+    .nav-links a.active{color:var(--white);border-bottom:1px solid var(--ember);padding-bottom:2px;}
+
+    .ember-particle{position:absolute;width:2px;height:2px;background:var(--ember);border-radius:50%;animation:drift linear infinite;opacity:0;pointer-events:none;}
+    @keyframes drift{0%{transform:translateY(100vh) translateX(0);opacity:0;}10%{opacity:.8;}90%{opacity:.4;}100%{transform:translateY(-10vh) translateX(var(--dx));opacity:0;}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+    @keyframes linePulse{0%,100%{opacity:.3;}50%{opacity:.8;}}
+    @keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(1);}50%{opacity:1;transform:scaleY(1.2);}}
+
+    /* HERO */
+    #hero{position:relative;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(139,0,0,.08) 0%,transparent 65%),linear-gradient(180deg,#0D0D0D 0%,#111111 50%,#0D0D0D 100%);}
+    .vert-lines{position:absolute;inset:0;display:flex;justify-content:space-around;pointer-events:none;}
+    .vert-line{width:1px;background:linear-gradient(to bottom,transparent,rgba(139,0,0,.12),transparent);animation:linePulse 4s ease-in-out infinite;}
+    .vert-line:nth-child(2){animation-delay:1s;}.vert-line:nth-child(3){animation-delay:2s;}.vert-line:nth-child(4){animation-delay:3s;}
+    .hero-kanji{font-family:'Noto Serif JP','Noto Serif','Hiragino Mincho ProN','Yu Mincho',serif;font-size:clamp(100px,18vw,220px);font-weight:700;color:rgba(139,0,0,.07);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;z-index:1;}
+    .hero-content{position:relative;z-index:2;}
+    .hero-eyebrow{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:14px;letter-spacing:.5em;color:var(--ember);text-transform:uppercase;margin-bottom:28px;opacity:0;animation:fadeUp 1s ease .3s forwards;}
+    .hero-title{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:clamp(52px,11vw,150px);font-weight:900;letter-spacing:.12em;color:var(--white);line-height:.85;opacity:0;animation:fadeUp 1.2s ease .6s forwards;text-shadow:0 0 80px rgba(139,0,0,.35);}
+    .hero-subtitle{font-family:'Noto Serif JP','Noto Serif','Hiragino Mincho ProN','Yu Mincho',serif;font-size:16px;letter-spacing:.4em;color:var(--mist);margin-top:18px;opacity:0;animation:fadeUp 1s ease 1s forwards;}
+    .hero-divider{width:1px;height:52px;background:linear-gradient(to bottom,var(--ember),transparent);margin:36px auto;opacity:0;animation:fadeIn 1s ease 1.4s forwards;}
+    .hero-desc{font-size:clamp(15px,1.8vw,19px);font-weight:300;font-style:italic;color:var(--bone);max-width:520px;line-height:1.9;opacity:0;animation:fadeUp 1s ease 1.6s forwards;}
+    .hero-cta{display:flex;gap:20px;margin-top:52px;justify-content:center;opacity:0;animation:fadeUp 1s ease 2s forwards;}
+    .hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:fadeIn 1s ease 2.5s forwards;}
+    .hero-scroll span{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:9px;letter-spacing:.4em;color:var(--mist);text-transform:uppercase;}
+    .scroll-line{width:1px;height:44px;background:linear-gradient(to bottom,var(--mist),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+
+    .btn-primary{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--white);background:transparent;border:1px solid var(--ember);padding:16px 44px;text-decoration:none;position:relative;overflow:hidden;transition:color .4s;display:inline-block;cursor:pointer;}
+    .btn-primary::before{content:'';position:absolute;inset:0;background:var(--ember);transform:translateX(-101%);transition:transform .4s cubic-bezier(.65,0,.35,1);}
+    .btn-primary:hover::before{transform:translateX(0);}
+    .btn-primary span{position:relative;z-index:1;}
+    .btn-ghost{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--mist);background:transparent;border:1px solid rgba(154,143,126,.3);padding:16px 44px;text-decoration:none;transition:color .3s,border-color .3s;display:inline-block;}
+    .btn-ghost:hover{color:var(--white);border-color:var(--mist);}
+
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+    section{position:relative;padding:120px 60px;}
+    .section-label{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:12px;letter-spacing:.6em;color:var(--ember);text-transform:uppercase;margin-bottom:44px;display:flex;align-items:center;gap:18px;}
+    .section-label::before{content:'';width:40px;height:1px;background:var(--ember);}
+    section h2{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:clamp(28px,4vw,52px);font-weight:600;color:var(--white);line-height:1.1;margin-bottom:20px;}
+
+    /* RULES */
+    #rules{background:#0D0D0D;}
+    .rules-inner{max-width:1100px;margin:0 auto;}
+    .rules-intro{font-size:20px;color:var(--bone);font-style:italic;max-width:600px;line-height:2;margin-bottom:72px;}
+    .rules-grid{display:flex;flex-direction:column;gap:0;}
+    .rule-card{padding:36px 0;border-bottom:1px solid rgba(200,50,30,.15);display:flex;gap:48px;align-items:baseline;}
+    .rule-card:first-child{border-top:1px solid rgba(200,50,30,.15);}
+    .rule-num{font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif;font-size:48px;font-style:italic;color:var(--ember);line-height:1;flex-shrink:0;width:60px;}
+    .rule-title{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:13px;letter-spacing:.2em;color:var(--white);text-transform:uppercase;display:block;margin-bottom:10px;}
+    .rule-desc{font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif;font-size:19px;color:var(--bone);line-height:1.8;font-weight:300;}
+    .rule-desc strong{color:var(--white);font-weight:500;}
+    .rule-body{flex:1;}
+
+    /* PARTNERS */
+    #partners{background:var(--smoke);}
+    .partners-inner{max-width:1100px;margin:0 auto;}
+    .partners-intro{font-size:19px;color:var(--bone);font-style:italic;max-width:540px;line-height:2;margin-bottom:64px;}
+    .partners-grid{display:flex;flex-direction:column;gap:0;}
+    .partner-card{display:flex;align-items:center;gap:18px;padding:24px 20px;border-bottom:1px solid rgba(255,255,255,.08);transition:background .3s;}
+    .partner-card:hover{background:rgba(255,255,255,.03);}
+    .partner-card:first-child{border-top:1px solid rgba(255,255,255,.08);}
+    .partner-num-col{flex-shrink:0;width:40px;display:flex;align-items:center;justify-content:center;}
+    .partner-left{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0;}
+    .partner-top-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+    .partner-attribution{display:inline-flex;align-items:baseline;gap:5px;flex-wrap:wrap;}
+    .partner-num{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:20px;font-weight:700;color:#e8a020;}
+    .partner-name{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:18px;font-weight:600;color:var(--white);word-break:break-word;}
+    .partner-by{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;color:rgba(250,246,238,.5);}
+    .partner-handle{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:600;color:#e8a020;word-break:break-word;}
+    .partner-alloc-row{display:flex;gap:8px;padding-left:2px;flex-wrap:wrap;}
+    .partner-alloc-gtd{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.08em;color:#e8a020;border:1px solid rgba(232,160,32,.45);padding:5px 12px;text-transform:uppercase;background:rgba(232,160,32,.06);}
+    .partner-alloc-fcfs{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.08em;color:#6ab0e8;border:1px solid rgba(106,176,232,.45);padding:5px 12px;text-transform:uppercase;background:rgba(106,176,232,.06);}
+    .partner-info{display:none;}
+    .partner-approved{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.06em;color:var(--green);text-transform:uppercase;border:1px solid rgba(74,158,106,.45);padding:8px 16px;flex-shrink:0;white-space:nowrap;align-self:center;margin-left:auto;}
+    .partner-spot,.partner-size{display:none;}
+    @media(max-width:480px){
+      .partner-card{padding:20px 14px;gap:12px;}
+      .partner-num-col{width:30px;}
+      .partner-num{font-size:16px;}
+      .partner-name{font-size:16px;}
+      .partner-by,.partner-handle{font-size:12.5px;}
+      .partner-approved{font-size:10px;padding:6px 10px;}
+    }
+    .partners-empty{grid-column:1/-1;padding:80px 40px;text-align:center;border:1px solid rgba(139,0,0,.1);}
+    .partners-empty .empty-kanji{font-family:'Noto Serif JP','Noto Serif','Hiragino Mincho ProN','Yu Mincho',serif;font-size:64px;color:rgba(139,0,0,.08);display:block;margin-bottom:20px;}
+    .partners-empty p{font-size:16px;font-style:italic;color:rgba(154,143,126,.4);line-height:2;}
+
+    /* APPLY */
+    #apply{background:#0D0D0D;}
+    .apply-inner{max-width:760px;margin:0 auto;}
+    .apply-intro{font-size:20px;color:var(--bone);font-style:italic;max-width:580px;line-height:2;margin-bottom:64px;}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:2px;}
+    .form-field{position:relative;}
+    .form-field.full{grid-column:1/-1;}
+    .form-field label{display:block;font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:10px;letter-spacing:.25em;color:#FFFFFF;text-transform:uppercase;margin-bottom:10px;}
+    .support-check-item{font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif!important;text-transform:none!important;letter-spacing:.02em!important;color:var(--bone)!important;font-size:18px!important;margin-bottom:0!important;}
+    .form-field input:not(.alloc-card-input),.form-field select{width:100%;background:#111111;border:1px solid rgba(250,246,238,.3);color:var(--white);font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif;font-size:15px;font-weight:300;padding:12px 14px;outline:none;transition:border-color .3s,background .3s;appearance:none;position:relative;z-index:1;}
+    .form-field input:not(.alloc-card-input):focus,.form-field select:focus{border-color:var(--ember);background:#0D0D0D;}
+    .form-field input:not(.alloc-card-input)::placeholder{color:rgba(154,143,126,.35);font-style:italic;}
+    .form-field select option{background:var(--ash);color:var(--bone);}
+    .select-wrap{position:relative;}
+    .select-wrap::after{content:'↓';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--ember);font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:11px;pointer-events:none;}
+    .form-note{font-size:12px;font-style:italic;color:rgba(154,143,126,.4);margin-top:6px;}
+    .form-submit{margin-top:36px;}
+
+    /* ALLOC RADIO CARDS */
+    .alloc-radio-group{display:flex;gap:2px;margin-top:2px;}
+    .alloc-radio-item{flex:1;position:relative;}
+    .alloc-radio-item input[type=radio]{display:none;}
+    .alloc-card{display:flex;flex-direction:row;align-items:center;gap:10px;padding:12px 14px;background:#111111;border:1px solid rgba(250,246,238,.3);cursor:pointer;transition:border-color .3s,background .3s;width:100%;}
+    .alloc-card-label{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:12px;letter-spacing:.25em;color:var(--mist);text-transform:uppercase;white-space:nowrap;transition:color .3s;flex-shrink:0;}
+    .alloc-card-input{width:40px!important;max-width:40px!important;min-width:0!important;flex:none!important;background:rgba(0,0,0,.35);border:1px solid rgba(250,246,238,.3);color:var(--white);font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif;font-size:13px;font-weight:300;padding:3px 4px;outline:none;appearance:none;-moz-appearance:textfield;transition:border-color .3s;text-align:center;box-sizing:border-box;}
+    .alloc-card-input::-webkit-outer-spin-button,.alloc-card-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+    .alloc-card-input::placeholder{color:rgba(154,143,126,.3);}
+    .alloc-card-input:focus{border-color:var(--ember);}
+    .alloc-radio-item input[type=radio]:checked ~ .alloc-card{border-color:var(--ember);background:rgba(139,0,0,.10);}
+    .alloc-radio-item input[type=radio]:checked ~ .alloc-card .alloc-card-label{color:var(--white);}
+
+    .form-field textarea{width:100%;background:#111111;border:1px solid rgba(250,246,238,.3);color:var(--white);font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif;font-size:15px;font-weight:300;padding:12px 14px;outline:none;resize:none;transition:border-color .3s,background .3s;}
+    .form-field textarea:focus{border-color:var(--ember);background:#0D0D0D;}
+    .form-field textarea::placeholder{color:rgba(154,143,126,.35);font-style:italic;}
+    .support-counter{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:10px;letter-spacing:.3em;color:#FFFFFF;margin:0 0 12px;text-transform:uppercase;}
+    .support-check-group{display:flex;flex-direction:column;gap:2px;}
+    .support-check-item,.form-field .support-check-item{display:flex!important;flex-direction:row!important;align-items:center;gap:14px;padding:12px 16px;background:#111111;border:1px solid rgba(250,246,238,.3);cursor:pointer;transition:border-color .3s,background .3s;font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif;font-size:15px;color:var(--bone);font-weight:300;letter-spacing:.02em;line-height:1.2;}
+    .support-check-item span{display:flex;align-items:center;line-height:1.2;padding-top:1px;font-size:14px!important;font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif!important;}
+    .support-check-item:hover{border-color:rgba(255,255,255,.5);background:#0D0D0D;}
+    .support-check-item input[type=checkbox]{display:none;}
+    .support-check-box{width:16px;height:16px;min-width:16px;border:1px solid rgba(250,246,238,.4);flex-shrink:0;position:relative;transition:border-color .3s,background .3s;align-self:center;}
+    .support-check-item input[type=checkbox]:checked ~ .support-check-box{background:var(--white);border-color:var(--white);}
+    .support-check-item input[type=checkbox]:checked ~ .support-check-box::after{content:'';position:absolute;left:50%;top:50%;width:4px;height:8px;border:2px solid #0D0D0D;border-left:none;border-top:none;transform:translate(-50%,-60%) rotate(45deg);}
+    .support-check-item.disabled{opacity:.35;pointer-events:none;}
+    .form-success-wrap{display:none;text-align:center;padding:64px 40px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.03);}
+    .form-success-wrap .sk{font-family:'Noto Serif JP','Noto Serif','Hiragino Mincho ProN','Yu Mincho',serif;font-size:72px;color:rgba(232,64,48,.75);display:block;margin-bottom:24px;}
+    .form-success-wrap h3{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:22px;color:var(--white);letter-spacing:.15em;margin-bottom:14px;}
+    .form-success-wrap p{font-size:17px;font-style:italic;color:var(--mist);line-height:2;}
+
+    /* ═══ ADMIN PANEL ═══ */
+    .admin-inner{max-width:1000px;margin:0 auto;padding:60px 40px;}
+    .admin-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px;border-bottom:1px solid rgba(139,0,0,.2);padding-bottom:28px;}
+    .admin-title{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:24px;font-weight:600;color:var(--white);letter-spacing:.15em;}
+    .admin-title span{color:var(--ember);}
+    .admin-close{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:9px;letter-spacing:.3em;color:var(--mist);background:none;border:1px solid rgba(154,143,126,.3);padding:10px 20px;cursor:pointer;text-transform:uppercase;transition:color .3s,border-color .3s;}
+    .admin-close:hover{color:var(--white);border-color:var(--mist);}
+    .admin-tabs{display:flex;gap:2px;margin-bottom:36px;}
+    .admin-tab{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:10px;letter-spacing:.25em;text-transform:uppercase;padding:12px 28px;background:#111111;border:1px solid rgba(139,0,0,.15);color:var(--mist);cursor:pointer;transition:all .3s;}
+    .admin-tab.active,.admin-tab:hover{color:var(--white);border-color:var(--ember);background:rgba(139,0,0,.1);}
+    .admin-section{display:none;}
+    .admin-section.active{display:block;}
+
+    /* submission cards */
+    .sub-list{display:flex;flex-direction:column;gap:2px;}
+    .sub-card{background:#111111;border:1px solid rgba(139,0,0,.15);padding:28px 32px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;}
+    .sub-info{}
+    .sub-name{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:16px;color:var(--white);letter-spacing:.08em;margin-bottom:6px;}
+    .sub-meta{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:9px;letter-spacing:.2em;color:var(--mist);margin-bottom:10px;display:flex;gap:16px;flex-wrap:wrap;}
+    .sub-meta span{color:var(--ember);}
+    .sub-date{font-size:12px;color:rgba(154,143,126,.4);font-style:italic;}
+    .sub-spot-badge{display:inline-block;font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:8px;letter-spacing:.2em;padding:3px 10px;border:1px solid;margin-right:6px;text-transform:uppercase;}
+    .sub-spot-badge.gtd{color:#e8a020;border-color:rgba(232,160,32,.4);}
+    .sub-spot-badge.fcfs{color:#6ab0e8;border-color:rgba(106,176,232,.4);}
+    .sub-actions{display:flex;flex-direction:column;gap:8px;min-width:120px;}
+    .btn-approve{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;background:rgba(74,158,106,.1);border:1px solid rgba(74,158,106,.4);color:var(--green);padding:10px 18px;cursor:pointer;transition:all .3s;width:100%;}
+    .btn-approve:hover{background:rgba(74,158,106,.2);border-color:var(--green);}
+    .btn-reject{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;background:rgba(139,0,0,.1);border:1px solid rgba(139,0,0,.3);color:var(--ember);padding:10px 18px;cursor:pointer;transition:all .3s;width:100%;}
+    .btn-reject:hover{background:rgba(139,0,0,.2);}
+    .sub-status-approved{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:9px;letter-spacing:.2em;color:var(--green);text-transform:uppercase;padding:10px 0;text-align:center;}
+    .sub-status-rejected{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:9px;letter-spacing:.2em;color:rgba(139,0,0,.6);text-transform:uppercase;padding:10px 0;text-align:center;}
+    .sub-status-pending{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:9px;letter-spacing:.2em;color:#e8a020;text-transform:uppercase;padding:10px 0;text-align:center;}
+    .admin-empty{padding:60px;text-align:center;font-style:italic;color:rgba(154,143,126,.4);border:1px solid rgba(139,0,0,.1);}
+
+    /* approved partners in admin */
+    .approved-list{display:flex;flex-direction:column;gap:2px;}
+    .approved-card{background:rgba(26,17,8,.9);border:1px solid rgba(74,158,106,.2);padding:24px 32px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;}
+    .approved-name{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:15px;color:var(--white);letter-spacing:.08em;}
+    .approved-meta{font-size:12px;color:var(--mist);margin-top:4px;}
+    .btn-revoke{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:9px;letter-spacing:.2em;text-transform:uppercase;background:none;border:1px solid rgba(139,0,0,.3);color:rgba(192,57,43,.6);padding:8px 16px;cursor:pointer;transition:all .3s;}
+    .btn-revoke:hover{border-color:var(--ember);color:var(--ember);}
+
+    /* admin login */
+    .admin-login{max-width:400px;margin:0 auto;text-align:center;padding-top:40px;}
+    .admin-login h3{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:20px;color:var(--white);letter-spacing:.15em;margin-bottom:32px;}
+    .admin-login input{width:100%;background:rgba(26,17,8,.9);border:1px solid rgba(139,0,0,.2);color:var(--bone);font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif;font-size:18px;padding:16px 20px;outline:none;text-align:center;letter-spacing:.3em;margin-bottom:16px;transition:border-color .3s;}
+    .admin-login input:focus{border-color:var(--ember);}
+    .admin-login-err{font-size:13px;font-style:italic;color:var(--ember);margin-top:8px;min-height:20px;}
+    .admin-badge{position:fixed;bottom:24px;right:24px;font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:8px;letter-spacing:.2em;color:rgba(154,143,126,.15);cursor:pointer;padding:8px;text-transform:uppercase;user-select:none;transition:color .3s;}
+    .admin-badge:hover{color:rgba(154,143,126,.4);}
+
+    footer{padding:60px;border-top:1px solid rgba(139,0,0,.15);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;}
+    .footer-logo{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:28px;font-weight:900;letter-spacing:.3em;color:var(--white);}
+    .footer-logo span{color:var(--ember);}
+    .footer-jp{font-family:'Noto Serif JP','Noto Serif','Hiragino Mincho ProN','Yu Mincho',serif;font-size:11px;color:rgba(154,143,126,.4);letter-spacing:.2em;margin-top:6px;}
+    .footer-copy{font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif;font-size:12px;color:rgba(154,143,126,.35);letter-spacing:.1em;text-align:center;line-height:1.8;}
+    .footer-links{display:flex;gap:28px;}
+    .footer-links a{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:9px;letter-spacing:.25em;color:rgba(154,143,126,.4);text-decoration:none;text-transform:uppercase;transition:color .3s;}
+    .footer-links a:hover{color:var(--white);}
+
+    @media(max-width:900px){
+      nav{padding:20px 24px;}.nav-links{display:none;}
+      section{padding:80px 24px;}
+      .rules-grid{grid-template-columns:1fr;}
+      .partners-grid{grid-template-columns:1fr;}
+      .form-grid{grid-template-columns:1fr;}
+      .spot-amount-row{grid-template-columns:1fr;}
+      .sub-card,.approved-card{grid-template-columns:1fr;}
+      .sub-actions{flex-direction:row;}
+      footer{padding:40px 24px;flex-direction:column;align-items:flex-start;}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
+
+    /* ── LOADER ── */
+    #loader{position:fixed;inset:0;z-index:9999;background:var(--smoke);display:flex;align-items:center;justify-content:center;transition:opacity 0.7s ease,visibility 0.7s ease;}
+    #loader.hidden{opacity:0;visibility:hidden;}
+    .loader-inner{display:flex;flex-direction:column;align-items:center;gap:1.2rem;}
+    .loader-logo-text{font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:1.6rem;font-weight:900;letter-spacing:0.4em;color:var(--white);opacity:0;animation:loaderFadeUp 0.8s ease forwards 0.3s;}
+    .loader-logo-text span{color:var(--ember);}
+    .loader-bar-wrap{width:140px;height:1px;background:rgba(250,246,238,0.15);overflow:hidden;opacity:0;animation:loaderFadeUp 0.5s ease forwards 0.7s;}
+    .loader-bar{height:100%;width:0%;background:var(--ember);animation:loaderBarFill 1.4s cubic-bezier(0.4,0,0.2,1) forwards 0.8s;}
+    @keyframes loaderFadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes loaderBarFill{from{width:0%;}to{width:100%;}}
+  </style>
+
+  <!-- Firebase (Firestore database) — free, no server needed -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo-text">Z<span>A</span>NTO</div>
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  </div>
+</div>
+
+<nav>
+  <a href="#" class="nav-logo">Z<span>A</span>NTO</a>
+  <ul class="nav-links">
+    <li><a href="#" class="active">Collab</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="vert-lines"><div class="vert-line"></div><div class="vert-line"></div><div class="vert-line"></div><div class="vert-line"></div></div>
+  <div id="embers"></div>
+  <div class="hero-kanji">協力</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Alliance · 同盟</div>
+    <div class="hero-title">COLLAB</div>
+    <div class="hero-subtitle">共に戦う — Fight Together</div>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">ZANTO does not grow through noise.<br/>It grows through worthy alliances.</p>
+    <div class="hero-cta">
+      <a href="#apply" class="btn-primary"><span>Apply Now</span></a>
+      <a href="javascript:void(0)" class="btn-ghost" onclick="openPartnersPage()">View Partners</a>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section id="rules">
+  <div class="rules-inner">
+    <div class="section-label reveal">Rules · 規則</div>
+    <h2 class="reveal">Read before<br/><em style="color:var(--ember);font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif;font-style:italic;">you apply.</em></h2>
+    <p class="rules-intro reveal">Every submission is manually reviewed. There are no shortcuts.</p>
+    <div class="rules-grid">
+      <div class="rule-card reveal">
+        <span class="rule-num">01</span>
+        <div class="rule-body">
+          <span class="rule-title">One Request Per Community</span>
+          <p class="rule-desc">Only <strong>one application</strong> per community. Two accounts submitting for the same project — both disqualified.</p>
+        </div>
+      </div>
+      <div class="rule-card reveal">
+        <span class="rule-num">02</span>
+        <div class="rule-body">
+          <span class="rule-title">Represent Only Yourself</span>
+          <p class="rule-desc">Apply only for <strong>your own community</strong>. Submitting on behalf of a project you are not part of is an instant rejection.</p>
+        </div>
+      </div>
+      <div class="rule-card reveal">
+        <span class="rule-num">03</span>
+        <div class="rule-body">
+          <span class="rule-title">Approval Is By ZANTO Only</span>
+          <p class="rule-desc">Submitting does <strong>not guarantee</strong> a collab. Partners appear on this page only after ZANTO approves.</p>
+        </div>
+      </div>
+      <div class="rule-card reveal">
+        <span class="rule-num">04</span>
+        <div class="rule-body">
+          <span class="rule-title">Submit Your Winners Sheet</span>
+          <p class="rule-desc">Once approved, send your winners sheet via DM to <strong>@zanto_eth</strong> within <strong>1 week</strong>. Failure to submit within the deadline will result in forfeiture of your allocation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- APPLY -->
+<section id="apply">
+  <div class="apply-inner">
+    <div class="section-label reveal">Apply · 申請</div>
+    <h2 class="reveal">Request an<br/><em style="color:var(--ember);font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif;font-style:italic;">alliance.</em></h2>
+    <p class="apply-intro reveal">You have read the rules. You represent your own community.<br/>Now tell us why this alliance should exist.</p>
+
+    <div id="applyForm" class="reveal">
+      <div class="form-grid">
+
+        <div class="form-field full">
+          <label>Community / Group Name</label>
+          <input type="text" id="f_name" placeholder=""/>
+        </div>
+
+        <div class="form-field full">
+          <label>Official X (Twitter) Link</label>
+          <input type="text" id="f_xlink" placeholder="https://x.com/"/>
+          <p id="xlinkErr" style="color:var(--ember);font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:10px;letter-spacing:.2em;display:none;margin-top:8px;">ENTER A VALID X.COM LINK</p>
+        </div>
+
+        <div class="form-field full">
+          <label>Your Handle</label>
+          <input type="text" id="f_handle" placeholder="@"/>
+          <p id="handleErr" style="color:var(--ember);font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:10px;letter-spacing:.2em;display:none;margin-top:8px;">HANDLE MUST START WITH @</p>
+        </div>
+
+        <div class="form-field full">
+          <label>Request Allocation</label>
+          <div class="alloc-radio-group">
+            <div class="alloc-radio-item">
+              <div class="alloc-card" onclick="document.getElementById('f_allocGTD').focus();">
+                <span class="alloc-card-label">GTD</span>
+                <input type="number" id="f_allocGTD" class="alloc-card-input" placeholder="0" min="0" oninput="syncAllocHighlight();"/>
+              </div>
+            </div>
+            <div class="alloc-radio-item">
+              <div class="alloc-card" onclick="document.getElementById('f_allocFCFS').focus();">
+                <span class="alloc-card-label">FCFS</span>
+                <input type="number" id="f_allocFCFS" class="alloc-card-input" placeholder="0" min="0" oninput="syncAllocHighlight();"/>
+              </div>
+            </div>
+          </div>
+          <p id="allocErr" style="color:var(--ember);font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:10px;letter-spacing:.2em;display:none;margin-top:8px;">ENTER GTD OR FCFS AMOUNT</p>
+        </div>
+
+        <div style="height:24px;"></div>
+
+        <div class="form-field full">
+          <label>What type of support can your community offer? <em style="font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif;font-style:italic;font-size:15px;color:var(--mist);letter-spacing:.05em;">Select 2 out of 3</em></label>
+          <p class="support-counter" id="supportCounter">0 / 2 Selected</p>
+          <div class="support-check-group">
+            <label class="support-check-item"><input type="checkbox" name="support" value="UGC Campaign" onchange="updateSupportCount()"/><div class="support-check-box"></div><span>UGC Campaign</span></label>
+            <label class="support-check-item"><input type="checkbox" name="support" value="Alpha Call from the Founder's X" onchange="updateSupportCount()"/><div class="support-check-box"></div><span>Alpha Call from the Founder's X</span></label>
+            <label class="support-check-item"><input type="checkbox" name="support" value="Official Collaboration Post" onchange="updateSupportCount()"/><div class="support-check-box"></div><span>Official Collaboration Post</span></label>
+          </div>
+          <p id="supportErr" style="color:var(--ember);font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:10px;letter-spacing:.2em;display:none;margin-top:8px;">SELECT AT LEAST 1 OPTION</p>
+        </div>
+
+        <div style="height:24px;"></div>
+
+        <div class="form-field full">
+          <label>How will your community add value to ZANTO?</label>
+          <textarea id="f_value" rows="3" placeholder=""></textarea>
+        </div>
+
+        <div class="form-field full">
+          <label>Brief Description of Your Project / Community</label>
+          <textarea id="f_desc" rows="3" placeholder=""></textarea>
+        </div>
+
+      </div>
+
+      <div class="form-submit" style="text-align:center;margin-top:48px;">
+        <button id="submitBtn" onclick="submitForm()" style="font-family:'Cinzel','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--white);background:var(--ember);border:none;padding:18px 60px;cursor:pointer;width:100%;max-width:360px;">SUBMIT APPLICATION</button>
+      </div>
+    </div>
+
+    <div class="form-success-wrap" id="formSuccess">
+      <span class="sk">承</span>
+      <h3>Application Received</h3>
+      <p id="successMsg">Your application has been received and is now being carefully reviewed by our team. This usually takes 1–3 days.</p>
+      <div class="sub-status-pending" style="border:1px solid currentColor;display:inline-block;margin-top:20px;padding:12px 30px;">● Pending Review</div>
+      <p style="margin-top:24px;font-size:16px;font-style:italic;line-height:1.9;color:var(--white);opacity:.9;">Once approved, your alliance will appear on the <a href="javascript:void(0)" onclick="openPartnersPage()" style="color:var(--ember);text-decoration:underline;text-underline-offset:3px;font-style:normal;font-weight:600;">Partners page</a> — check back anytime to see your status.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="footer-logo">Z<span>A</span>NTO</div>
+
+  </div>
+  <div class="footer-copy">© 2026 ZANTO. All Rights Reserved.</div>
+  <div class="footer-links">
+    <a href="#">Terms</a>
+    <a href="#">Privacy</a>
+    <a href="https://x.com/zanto_eth" target="_blank">Twitter</a>
+  </div>
+</footer>
+
+<!-- ADMIN BADGE (hidden trigger) -->
+<script>
+// ─── STORAGE KEY ───
+const STORE = 'zanto_submissions';
+
+// ─── FIREBASE (DATABASE) SETUP ───
+// 👉 https://console.firebase.google.com မှာ Project အသစ်တစ်ခု (FREE) တည်ပြီး
+//    Build > Firestore Database ကိုဖွင့်ပါ (production mode ရွေးလို့ရပါတယ်)
+// 👉 Project Settings > General > "Your apps" > Web app (</>) ထည့်ပြီး
+//    ရလာမယ့် firebaseConfig object ကို အောက်ကနေ အစားထိုးပါ
+const firebaseConfig = {
+  apiKey: "AIzaSyD0UykLn45_vDtcE8xCc9Pv41XjdJlpbA",
+  authDomain: "zanto---collab.firebaseapp.com",
+  projectId: "zanto---collab",
+  storageBucket: "zanto---collab.firebasestorage.app",
+  messagingSenderId: "643085888520",
+  appId: "1:643085888520:web:f3502f3f05712bf17275bd"
+};
+
+const COLLECTION = 'submissions';
+let db = null;
+let firebaseReady = false;
+let firebaseInitError = '';
+try{
+  if(!window.firebase){
+    firebaseInitError = 'Firebase SDK script did not load (no internet, or scripts blocked by this viewer). Try opening the file in a full browser like Chrome, or host it online.';
+  } else if(!firebaseConfig.apiKey || firebaseConfig.apiKey === "YOUR_API_KEY"){
+    firebaseInitError = 'Firebase config not filled in yet.';
+  } else {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    firebaseReady = true;
+  }
+}catch(e){ firebaseInitError = e.message || String(e); firebaseReady=false; console.warn('Firebase init failed:', e); }
+
+// ─── DATA LAYER ───
+// firebaseReady === true  → data shared across every device/browser (real database)
+// firebaseReady === false → falls back to this browser's localStorage only (old behavior)
+async function getData(){
+  if(firebaseReady){
+    try{
+      const snap = await db.collection(COLLECTION).get();
+      return snap.docs.map(doc=>({ ...doc.data() }));
+    }catch(e){ console.warn('Firestore read failed, using local cache instead.', e); }
+  }
+  try{ return JSON.parse(localStorage.getItem(STORE))||[]; }catch{ return []; }
+}
+
+async function addEntry(entry){
+  if(firebaseReady){
+    try{ await db.collection(COLLECTION).add(entry); return true; }
+    catch(e){ console.warn('Firestore write failed, saving locally instead.', e); }
+  }
+  const data=JSON.parse(localStorage.getItem(STORE)||'[]');
+  data.push(entry);
+  localStorage.setItem(STORE, JSON.stringify(data));
+  return firebaseReady ? false : true; // false = saved locally only, as a fallback after a Firestore error
+}
+
+// ─── PARTNERS PAGE ───
+function openPartnersPage(){
+  document.getElementById('partnersPage').style.display='block';
+  document.body.style.overflow='hidden';
+  if(!firebaseReady) renderPartners(); // realtime mode already keeps this in sync automatically
+}
+function closePartnersPage(){
+  document.getElementById('partnersPage').style.display='none';
+  document.body.style.overflow='';
+}
+
+// ─── RENDER PARTNERS WALL (realtime when Firestore is connected) ───
+let approvedCache=[];
+function paintPartners(approved){
+  approvedCache=approved;
+  applyPartnersFilter();
+}
+
+function applyPartnersFilter(){
+  const grid=document.getElementById('partnersGrid');
+  if(!grid) return;
+  const q=(document.getElementById('partnersSearch')?.value||'').trim().toLowerCase();
+  const list=q ? approvedCache.filter(d=>(d.name||'').toLowerCase().includes(q) || (d.handle||'').toLowerCase().includes(q)) : approvedCache;
+
+  if(!approvedCache.length){
+    grid.innerHTML=`<div class="partners-empty"><span class="empty-kanji">侍</span><p>No allies yet.<br/>The wall awaits the worthy.</p></div>`;
+    return;
+  }
+  if(!list.length){
+    grid.innerHTML=`<div class="partners-empty"><span class="empty-kanji">侍</span><p>No match found.</p></div>`;
+    return;
+  }
+  grid.innerHTML=list.map(d=>{
+    const i=approvedCache.indexOf(d);
+    return `
+    <div class="partner-card">
+      <div class="partner-num-col"><span class="partner-num">${String(i+1).padStart(2,'0')}</span></div>
+      <div class="partner-left">
+        <div class="partner-top-row">
+          <span class="partner-name">${d.name}</span>
+          <span class="partner-attribution"><span class="partner-by">by</span> <span class="partner-handle">${d.handle||''}</span></span>
+        </div>
+      </div>
+      <span class="partner-approved">Approved</span>
+    </div>`;
+  }).join('');
+}
+
+async function renderPartners(){ paintPartners((await getData()).filter(d=>d.status==='approved')); }
+
+if(firebaseReady){
+  db.collection(COLLECTION).where('status','==','approved').onSnapshot(
+    snap=>paintPartners(snap.docs.map(doc=>({...doc.data()}))),
+    err=>console.warn('Realtime Partners listener error:', err)
+  );
+}
+
+// ─── CURSOR ───
+
+// ─── EMBERS ───
+const ec=document.getElementById('embers');
+function spawnEmber(){const e=document.createElement('div');e.className='ember-particle';const x=Math.random()*100,dx=(Math.random()-.5)*200+'px',dur=6+Math.random()*8;e.style.cssText=`left:${x}%;bottom:0;--dx:${dx};animation-duration:${dur}s;animation-delay:${Math.random()*dur}s;`;ec.appendChild(e);setTimeout(()=>e.remove(),(dur+2)*1000);}
+for(let i=0;i<24;i++)spawnEmber();setInterval(spawnEmber,700);
+
+// ─── REVEAL ───
+const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);obs.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// ─── SMOOTH SCROLL ───
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});
+});
+
+// ─── ALLOC HIGHLIGHT ───
+function syncAllocHighlight(){
+  const gtdVal=document.getElementById('f_allocGTD').value;
+  const fcfsVal=document.getElementById('f_allocFCFS').value;
+  const gtdCard=document.getElementById('f_allocGTD').closest('.alloc-card');
+  const fcfsCard=document.getElementById('f_allocFCFS').closest('.alloc-card');
+  if(gtdVal&&gtdVal!='0'){gtdCard.style.borderColor='rgba(255,255,255,.7)';gtdCard.style.background='rgba(255,255,255,.08)';gtdCard.querySelector('.alloc-card-label').style.color='var(--white)';}
+  else{gtdCard.style.borderColor='';gtdCard.style.background='';gtdCard.querySelector('.alloc-card-label').style.color='';}
+  if(fcfsVal&&fcfsVal!='0'){fcfsCard.style.borderColor='rgba(255,255,255,.7)';fcfsCard.style.background='rgba(255,255,255,.08)';fcfsCard.querySelector('.alloc-card-label').style.color='var(--white)';}
+  else{fcfsCard.style.borderColor='';fcfsCard.style.background='';fcfsCard.querySelector('.alloc-card-label').style.color='';}
+}
+
+// ─── SUPPORT COUNT ───
+function updateSupportCount(){
+  const checked=[...document.querySelectorAll('input[name="support"]:checked')];
+  document.getElementById('supportCounter').textContent=checked.length+' / 2 Selected';
+  document.querySelectorAll('.support-check-item').forEach(item=>{
+    const inp=item.querySelector('input');
+    const box=item.querySelector('.support-check-box');
+    if(inp.checked){box.style.background='var(--white)';box.style.borderColor='var(--white)';}
+    else{box.style.background='';box.style.borderColor='';}
+    if(!inp.checked && checked.length>=2) item.classList.add('disabled');
+    else item.classList.remove('disabled');
+  });
+}
+
+// ─── SUBMIT ───
+async function submitForm(){
+  const name=document.getElementById('f_name').value.trim();
+  const xlink=document.getElementById('f_xlink').value.trim();
+  const handle=document.getElementById('f_handle').value.trim();
+  const value=document.getElementById('f_value').value.trim();
+  const desc=document.getElementById('f_desc').value.trim();
+  const support=[...document.querySelectorAll('input[name="support"]:checked')].map(c=>c.value);
+
+  // alloc
+  const allocGTD=document.getElementById('f_allocGTD').value||'0';
+  const allocFCFS=document.getElementById('f_allocFCFS').value||'0';
+  const allocType=allocGTD!='0'&&allocFCFS!='0'?'BOTH':allocGTD!='0'?'GTD':allocFCFS!='0'?'FCFS':'';
+
+  let ok=true;
+
+  // basic empty check (skip xlink/handle — custom validated below)
+  [['f_name',name],['f_value',value],['f_desc',desc]].forEach(([id,val])=>{
+    if(!val){ok=false;const el=document.getElementById(id);el.style.borderColor='var(--ember)';setTimeout(()=>el.style.borderColor='',1200);}
+  });
+
+  // x link validation
+  const xlinkOk=xlink&&/^https?:\/\/(www\.)?(x\.com|twitter\.com)\/.+/i.test(xlink);
+  if(!xlinkOk){ok=false;const el=document.getElementById('f_xlink');el.style.borderColor='var(--ember)';document.getElementById('xlinkErr').style.display='block';setTimeout(()=>{el.style.borderColor='';document.getElementById('xlinkErr').style.display='none';},2500);}
+
+  // handle validation
+  const handleVal=document.getElementById('f_handle').value.trim();
+  const handleFixed=handleVal.startsWith('@')?handleVal:'@'+handleVal;
+  const handleOk=handleVal&&handleVal.startsWith('@')&&handleVal.length>1;
+  if(!handleOk){ok=false;const el=document.getElementById('f_handle');el.style.borderColor='var(--ember)';document.getElementById('handleErr').style.display='block';setTimeout(()=>{el.style.borderColor='';document.getElementById('handleErr').style.display='none';},2500);}
+
+  if(!allocType){ok=false;document.getElementById('allocErr').style.display='block';setTimeout(()=>document.getElementById('allocErr').style.display='none',2000);}
+  if(support.length<1){ok=false;document.getElementById('supportErr').style.display='block';setTimeout(()=>document.getElementById('supportErr').style.display='none',2500);}
+  if(!ok) return;
+
+  const entry={id:Date.now(),xlink,name,handle:handleFixed,allocType,allocGTD,allocFCFS,support,value,desc,spots:[],status:'pending',date:new Date().toLocaleDateString('en-GB')};
+
+  const btn=document.getElementById('submitBtn');
+  const originalLabel=btn?btn.textContent:'';
+  if(btn){ btn.disabled=true; btn.style.opacity='.6'; btn.textContent='SUBMITTING…'; }
+
+  await addEntry(entry);
+
+  if(btn){ btn.disabled=false; btn.style.opacity=''; btn.textContent=originalLabel; }
+
+  const form=document.getElementById('applyForm');
+  const s=document.getElementById('formSuccess');
+  if(form) form.style.display='none';
+  document.getElementById('successMsg').innerHTML=`Your application has been received and is now being carefully reviewed by our team. This usually takes 1–3 days.`;
+  if(s){ s.style.display='block'; s.scrollIntoView({behavior:'smooth',block:'center'}); }
+}
+
+
+// Loader
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    var loader = document.getElementById('loader');
+    if (loader) loader.classList.add('hidden');
+  }, 2400);
+});
+</script>
+
+<!-- PARTNERS PAGE OVERLAY -->
+<div id="partnersPage" style="display:none;position:fixed;inset:0;background:var(--smoke);z-index:500;overflow-y:auto;">
+  <div style="max-width:1100px;margin:0 auto;padding:80px 24px;position:relative;">
+    <div style="position:absolute;top:20px;right:20px;">
+      <button onclick="closePartnersPage()" style="background:none;border:1px solid rgba(200,50,30,.4);color:var(--ember);width:32px;height:32px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;">✕</button>
+    </div>
+    <div style="margin-bottom:64px;">
+      <div class="section-label" style="margin-bottom:16px;">Partners · 同盟者</div>
+      <h2 style="margin:0;">Approved<br/><em style="color:var(--ember);font-family:'Cormorant Garamond','Garamond','Times New Roman',Times,serif;font-style:italic;">allies.</em></h2>
+    </div>
+    <div style="margin-bottom:32px;">
+      <input type="text" id="partnersSearch" placeholder="Search by name or @handle…" oninput="applyPartnersFilter()" style="width:100%;max-width:420px;background:#111111;border:1px solid rgba(250,246,238,.3);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;padding:14px 16px;outline:none;transition:border-color .3s;"/>
+    </div>
+    <div class="partners-grid" id="partnersGrid"></div>
+  </div>
+</div>
+</body>
+</html>
